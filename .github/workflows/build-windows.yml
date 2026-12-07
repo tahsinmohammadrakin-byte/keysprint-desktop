@@ -33,6 +33,10 @@ jobs:
           python -m pip install Pillow
           python -c "from PIL import Image; Image.open('src-tauri/icons/icon.png').convert('RGBA').save('src-tauri/icons/icon.ico', format='ICO', sizes=[(256, 256)])"
 
+      - name: Register Windows icon in Tauri configuration
+        run: |
+          python -c "import json; from pathlib import Path; p=Path('src-tauri/tauri.conf.json'); d=json.loads(p.read_text(encoding='utf-8')); b=d.setdefault('bundle', {}); icons=b.get('icon', []); icons=[icons] if isinstance(icons, str) else list(icons); icons.append('icons/icon.ico') if 'icons/icon.ico' not in icons else None; b['icon']=icons; p.write_text(json.dumps(d, indent=2)+'\n', encoding='utf-8')"
+
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
 
