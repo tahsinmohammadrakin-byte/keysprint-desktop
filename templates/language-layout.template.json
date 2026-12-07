@@ -1,0 +1,29 @@
+{
+  "format": "keysprint-language-v1",
+  "id": "example-language-layout",
+  "language": "Example language",
+  "languageCode": "xx",
+  "layoutName": "Exact keyboard standard and version",
+  "direction": "ltr",
+  "rows": [
+    [
+      { "key": "A", "base": "a", "shift": "A", "altGr": "@" },
+      { "key": "S", "base": "s", "shift": "S" }
+    ]
+  ],
+  "lessonPlan": {
+    "maxNewCharactersPerLesson": 5,
+    "includeShiftAsSeparateStage": true,
+    "stages": [
+      "Finger positions",
+      "Character combinations",
+      "Common words",
+      "Punctuation",
+      "Progressively longer sentences"
+    ]
+  },
+  "samplePractice": [
+    "A short practice sentence in the language being learned."
+  ],
+  "notes": "Replace this note with layout-version details, composition rules, and any uncertain or dead-key behaviour."
+}
